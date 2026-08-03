@@ -1,7 +1,12 @@
 pipeline {
     agent any
 
-    stages {
+stages {
+        stage('clone') {
+            steps {
+                    git branch: 'main', credentialsId: 'f590e7eb-e767-4f58-91dd-b8ad35abdbe5', url: 'https://github.com/kelkarbhumika31/javapipline.git'
+                }
+        }
         stage('Compile') {
             steps {
                bat 'javac hello.java'
